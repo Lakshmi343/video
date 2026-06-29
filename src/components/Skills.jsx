@@ -3,23 +3,66 @@ import { motion } from 'framer-motion';
  
 const Skills = () => {
   const skillsData = [
-    {
-      category: 'Frontend Development',
-      skills: ['React', 'JavaScript', 'TypeScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap'],
-    },
-    {
-      category: 'Backend Development',
-      skills: ['Node.js', 'Express.js', 'Java', 'Python', 'REST APIs', 'JWT Auth', 'MySQL', 'MongoDB'],
-    },
-    {
-      category: 'AI & Machine Learning',
-      skills: ['Machine Learning', 'NLP', 'Generative AI', 'LLMs', 'Computer Vision', 'Prompt Engineering'],
-    },
-    {
-      category: 'Tools & Cloud',
-      skills: ['Git', 'GitHub', 'Docker', 'Postman', 'Linux', 'CI/CD', 'AWS','Figma'],
-    },
-  ];
+  {
+    category: "Frontend Development",
+    skills: [
+      "React.js",
+      "JavaScript (ES6+)",
+      "TypeScript",
+      "Three.js",
+      "HTML5",
+      "CSS3",
+      "Tailwind CSS",
+      "Bootstrap",
+      "Responsive UI Development"
+    ],
+  },
+
+  {
+    category: "Backend Development",
+    skills: [
+      "Node.js",
+      "Express.js",
+      "Python Basics",
+"Django Basics",
+      "REST APIs",
+      "JWT Authentication",
+      "MySQL",
+      "MongoDB",
+      "DBMS Concepts"
+    ],
+  },
+
+  {
+    category: "AI & Machine Learning",
+    skills: [
+      "Generative AI",
+      "Prompt Engineering",
+      "OpenAI API",
+      "Google Gemini API",
+      "LangChain",
+      "AI Chatbot Development",
+      "AI-IDE"
+    ],
+  },
+
+  {
+    category: "Tools & Cloud",
+    skills: [
+      "Git",
+      "GitHub",
+      "Docker",
+      "Postman",
+      "Linux",
+      "CI/CD",
+      "AWS",
+      "Vercel",
+      "Netlify",
+      "Hostinger",
+      "Figma"
+    ],
+  },
+];
  
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -57,57 +100,17 @@ const Skills = () => {
     },
   };
  
-  const SkillCard = ({ category, skills, index }) => {
-    return (
-      <motion.div
-        variants={itemVariants}
-        whileHover={{
-          y: -8,
-          transition: {
-            type: 'spring',
-            stiffness: 300,
-            damping: 20,
-          },
-        }}
-        className="group relative bg-white border border-black/5 rounded-3xl p-6 h-fit shadow-sm hover:shadow-xl hover:shadow-red-500/5 transition-all duration-500"
-      >
-        {/* Subtle glow on hover */}
-        <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-red-500/0 via-red-500/0 to-red-500/0 group-hover:from-red-500/5 group-hover:to-red-500/5 transition-all duration-500 pointer-events-none" />
- 
-        {/* Card content */}
-        <div className="relative z-10">
-          <h3 className="text-sm font-semibold text-black mb-4 tracking-tight">
-            {category}
-          </h3>
- 
-          {/* Skills pills container */}
-          <div className="flex flex-wrap gap-2">
-            {skills.map((skill, idx) => (
-              <motion.button
-                key={idx}
-                variants={skillPillVariants}
-                initial="initial"
-                whileHover="hover"
-                className="px-3 py-1.5 text-xs font-medium text-black bg-black/3 hover:bg-red-500/10 border border-black/5 hover:border-red-500/20 rounded-full transition-all duration-300 cursor-default select-none hover:text-red-500"
-              >
-                {skill}
-              </motion.button>
-            ))}
-          </div>
-        </div>
-      </motion.div>
-    );
-  };
+
  
   return (
     <section id="skills" className="relative w-full bg-white py-16 md:py-20 overflow-hidden">
-      {/* Subtle grid pattern background */}
+ 
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent_24%,rgba(0,0,0,.05)_25%,rgba(0,0,0,.05)_26%,transparent_27%,transparent_74%,rgba(0,0,0,.05)_75%,rgba(0,0,0,.05)_76%,transparent_77%,transparent),linear-gradient(0deg,transparent_24%,rgba(0,0,0,.05)_25%,rgba(0,0,0,.05)_26%,transparent_27%,transparent_74%,rgba(0,0,0,.05)_75%,rgba(0,0,0,.05)_76%,transparent_77%,transparent)] bg-[length:50px_50px]" />
       </div>
  
       <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-8">
-        {/* Header */}
+   
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -129,7 +132,6 @@ const Skills = () => {
           </p>
         </motion.div>
  
-        {/* Skills Grid */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -138,17 +140,44 @@ const Skills = () => {
           className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6"
         >
           {skillsData.map((item, idx) => (
-            <SkillCard
+            <motion.div
               key={idx}
-              category={item.category}
-              skills={item.skills}
-              index={idx}
-            />
+              variants={itemVariants}
+              whileHover={{
+                y: -8,
+                transition: { type: 'spring', stiffness: 300, damping: 20 },
+              }}
+              className="group relative bg-white border border-black/5 rounded-3xl p-6 h-fit shadow-sm hover:shadow-xl hover:shadow-black/10 transition-all duration-500"
+            >
+           
+              <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-black/0 via-black/0 to-black/0 group-hover:from-black/5 group-hover:to-black/5 transition-all duration-500 pointer-events-none" />
+       
+       
+              <div className="relative z-10">
+                <h3 className="text-sm font-semibold text-black mb-4 tracking-tight">
+                  {item.category}
+                </h3>
+       
+                <div className="flex flex-wrap gap-2">
+                  {item.skills.map((skill, skillIdx) => (
+                    <motion.button
+                      key={skillIdx}
+                      variants={skillPillVariants}
+                      initial="initial"
+                      whileHover="hover"
+                      className="px-3 py-1.5 text-xs font-medium text-black bg-black/3 hover:bg-black/10 border border-black/5 hover:border-black/20 rounded-full transition-all duration-300 cursor-default select-none hover:text-neutral-700"
+                    >
+                      {skill}
+                    </motion.button>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
           ))}
         </motion.div>
       </div>
  
-      {/* Floating accent elements - very subtle */}
+    
       <motion.div
         animate={{
           y: [0, 8, 0],
@@ -159,7 +188,7 @@ const Skills = () => {
           repeat: Infinity,
           ease: 'easeInOut',
         }}
-        className="absolute top-10 right-10 w-32 h-32 bg-red-500 rounded-full blur-3xl pointer-events-none"
+        className="absolute top-10 right-10 w-32 h-32 bg-black rounded-full blur-3xl pointer-events-none"
       />
  
       <motion.div
@@ -172,7 +201,7 @@ const Skills = () => {
           repeat: Infinity,
           ease: 'easeInOut',
         }}
-        className="absolute bottom-20 left-5 w-40 h-40 bg-red-500 rounded-full blur-3xl pointer-events-none"
+        className="absolute bottom-20 left-5 w-40 h-40 bg-black rounded-full blur-3xl pointer-events-none"
       />
     </section>
   );

@@ -3,10 +3,12 @@ import stackImage from '../assets/about/image.png';
 import reactImage from '../assets/about/react.png';
 import nodeImage from '../assets/about/node.png';
 import mongoImage from '../assets/about/mongodb.png';
+import expressImage from '../assets/about/express.png';
+import cvFile from '../assets/about/Lakshmi_Resume (2).pdf';
 
 const About = () => {
   return (
-    <section id="about" className="bg-[#ff2a2a] pt-20 pb-40 px-6 md:px-12 w-full relative overflow-hidden font-sans">
+    <section id="about" className="bg-black pt-20 pb-40 px-6 md:px-12 w-full relative overflow-hidden font-sans">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row gap-16 items-start">
         
         {/* Left Side: ID Badge and Skills */}
@@ -28,8 +30,8 @@ const About = () => {
               <div className="w-full aspect-[3/4] overflow-hidden rounded-xl bg-gray-800 border-2 border-transparent">
                 <img 
                   src={stackImage} 
-                  alt="Profile" 
-                  className="w-full h-full object-cover"
+                  alt="ID Card" 
+                  className="w-full h-full object-contain bg-white"
                 />
               </div>
             </div>
@@ -40,31 +42,68 @@ const About = () => {
         {/* Right Side: Info Content */}
         <div data-aos="fade-left" data-aos-delay="200" className="flex-1 text-white mt-8 md:mt-0 relative z-20">
           
-          <h2 className="text-4xl md:text-5xl font-black text-black mb-4">Hello!</h2>
-          <p className="text-lg font-bold mb-12 leading-relaxed max-w-3xl text-red-50">
-            Hi, my name is <span className="text-black text-xl font-black mx-1 tracking-wide uppercase">Sushmita Dasari</span>, a passionate full-stack developer based in [Location], dedicated to crafting clean, functional, and highly scalable web applications.
+          <h2 className="text-4xl md:text-5xl font-black text-white mb-4">Hello!</h2>
+          <p className="text-lg font-bold mb-8 leading-relaxed max-w-3xl text-neutral-300">
+            Hi, my name is <span className="text-white text-xl font-black mx-1 tracking-wide uppercase">Lakshmi K</span>, a passionate full-stack developer with 2+ years of experience in the MERN stack, dedicated to crafting clean, functional, and highly scalable web applications.
           </p>
 
-          {/* Horizontal Skills Row (Transparent & Large) */}
-          <div className="flex items-center gap-10 mt-8">
-            <img 
-              data-aos="zoom-in" data-aos-delay="300"
-              src={reactImage} 
-              alt="React" 
-              className="w-20 h-20 md:w-24 md:h-24 object-contain hover:scale-110 transition-transform duration-300 cursor-pointer drop-shadow-2xl" 
-            />
-            <img 
-              data-aos="zoom-in" data-aos-delay="450"
-              src={nodeImage} 
-              alt="Node.js" 
-              className="w-20 h-20 md:w-24 md:h-24 object-contain hover:scale-110 transition-transform duration-300 cursor-pointer drop-shadow-2xl" 
-            />
-            <img 
-              data-aos="zoom-in" data-aos-delay="600"
-              src={mongoImage} 
-              alt="MongoDB" 
-              className="w-20 h-20 md:w-24 md:h-24 object-contain hover:scale-110 transition-transform duration-300 cursor-pointer drop-shadow-2xl" 
-            />
+          {/* Skill Pills */}
+          <div className="flex flex-wrap gap-2.5 mb-10 max-w-3xl">
+            {[
+              "JavaScript (ES6+)", "Three.js", "React.js", "Angular",
+              "Python", "Django", "Node.js", "Express.js",
+              "HTML5", "CSS3", "Tailwind CSS", "Bootstrap",
+              "MongoDB", "SQL", "DBMS Concepts", "C++",
+              "REST APIs", "Responsive UI Development",
+              "Git & GitHub", "Netlify & Hostinger Deployment",
+              "Conducting Training Programs & Workshops"
+            ].map((skill, i) => (
+              <span key={i} className="px-4 py-2 bg-neutral-900 border border-neutral-800 text-neutral-300 rounded-full text-xs font-bold tracking-wide hover:bg-white hover:text-black hover:border-white transition-all duration-300 cursor-default">
+                {skill}
+              </span>
+            ))}
+          </div>
+
+          {/* Action Buttons & Icons */}
+          <div className="flex flex-col xl:flex-row items-start xl:items-center gap-8">
+            <a 
+              href={cvFile} 
+              download="Lakshmi_K_Resume.pdf"
+              className="px-8 py-3 rounded-full bg-white text-black font-bold flex items-center gap-2 hover:bg-neutral-200 transition-colors duration-300 hover:-translate-y-1 transform shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:shadow-[0_0_30px_rgba(255,255,255,0.4)]"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+              </svg>
+              Download CV
+            </a>
+
+            {/* Horizontal Skills Row (Transparent & Large) */}
+            <div className="flex items-center gap-6 mt-4 xl:mt-0">
+              <img 
+                data-aos="zoom-in" data-aos-delay="300"
+                src={mongoImage} 
+                alt="MongoDB" 
+                className="w-14 h-14 md:w-16 md:h-16 object-contain hover:scale-110 transition-transform duration-300 cursor-pointer drop-shadow-2xl bg-white/10 rounded-xl p-1" 
+              />
+              <img 
+                data-aos="zoom-in" data-aos-delay="400"
+                src={expressImage} 
+                alt="Express" 
+                className="w-14 h-14 md:w-16 md:h-16 object-contain hover:scale-110 transition-transform duration-300 cursor-pointer drop-shadow-2xl bg-white/10 rounded-xl p-1" 
+              />
+              <img 
+                data-aos="zoom-in" data-aos-delay="500"
+                src={reactImage} 
+                alt="React" 
+                className="w-14 h-14 md:w-16 md:h-16 object-contain hover:scale-110 transition-transform duration-300 cursor-pointer drop-shadow-2xl bg-white/10 rounded-xl p-1" 
+              />
+              <img 
+                data-aos="zoom-in" data-aos-delay="600"
+                src={nodeImage} 
+                alt="Node.js" 
+                className="w-14 h-14 md:w-16 md:h-16 object-contain hover:scale-110 transition-transform duration-300 cursor-pointer drop-shadow-2xl bg-white/10 rounded-xl p-1" 
+              />
+            </div>
           </div>
 
         </div>
@@ -78,10 +117,10 @@ const About = () => {
       </div>
 
       {/* Decorative stars */}
-      <div className="absolute top-10 right-10 md:right-20 text-black opacity-30 animate-pulse">
+      <div className="absolute top-10 right-10 md:right-20 text-white opacity-30 animate-pulse">
         <svg className="w-16 h-16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0l2.5 8.5L23 12l-8.5 2.5L12 23l-2.5-8.5L1 12l8.5-2.5z"/></svg>
       </div>
-      <div className="absolute bottom-32 left-4 md:left-20 text-black opacity-30 animate-pulse" style={{ animationDelay: '1s' }}>
+      <div className="absolute bottom-32 left-4 md:left-20 text-white opacity-30 animate-pulse" style={{ animationDelay: '1s' }}>
         <svg className="w-20 h-20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0l2.5 8.5L23 12l-8.5 2.5L12 23l-2.5-8.5L1 12l8.5-2.5z"/></svg>
       </div>
     </section>

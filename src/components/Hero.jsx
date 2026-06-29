@@ -64,7 +64,10 @@ const Hero = () => {
             data-aos-delay="50"
             className="text-white text-4xl sm:text-5xl md:text-6xl font-black mb-5 tracking-tight leading-[1.05]"
           >
-            Hi, I’m a <br /> 
+            Hi, I’m <br /> 
+            <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 animate-pulse pb-1">
+              Lakshmi K
+            </span> <br />
             <span className="relative text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-white/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.15)]">
               Full Stack Developer
             </span>
